@@ -77,6 +77,15 @@ test('holiday decor is active on November 30 without any preview parameter', () 
   assert.ok(page.nodes.has('lights'));
 });
 
+test('November skin ends before the holiday theme activates', () => {
+  const novemberSource = fs.readFileSync(path.join(__dirname, '..', 'november-2026.js'), 'utf8');
+  const deadline = novemberSource.match(/var END = Date\.parse\('([^']+)'\)/)?.[1];
+  assert.equal(Date.parse(deadline), Date.parse('2026-11-30T00:00:00-05:00'));
+  assert.match(novemberSource, /'2026-11-30T00:00:00-05:00'\s*\]\s*\.map/);
+  const november30 = launchTheme(Date.parse('2026-11-30T09:00:00-05:00'));
+  assert.equal(november30.classes.has('cardi-holiday'), true);
+});
+
 test('holiday preview displays decorations before November 30 with the preview URL', () => {
   const page = launchTheme(Date.parse('2026-11-28T12:00:00-05:00'), true, '?theme=noel');
   assert.equal(page.classes.has('cardi-holiday'), true);
