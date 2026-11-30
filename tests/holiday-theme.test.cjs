@@ -63,14 +63,21 @@ function launchTheme(timestamp, hasPortal = true, search = '') {
   return { nodes, classes, timers, handlers, triggerObserver: () => observerCallback?.(), masthead, stage, quickMain, directory };
 }
 
-test('holiday decor waits for December 1 in Toronto', () => {
-  const page = launchTheme(Date.parse('2026-11-30T23:59:59-05:00'));
+test('holiday decor waits until November 30 in Toronto', () => {
+  const page = launchTheme(Date.parse('2026-11-29T23:59:59-05:00'));
   assert.equal(page.classes.has('cardi-holiday'), false);
   assert.equal(page.nodes.size, 0);
   assert.ok(page.timers.some(t => t.delay > 0 && t.delay <= 1000));
 });
 
-test('holiday preview displays decorations before December 1 only with the preview URL', () => {
+test('holiday decor is active on November 30 without any preview parameter', () => {
+  const page = launchTheme(Date.parse('2026-11-30T09:00:00-05:00'));
+  assert.equal(page.classes.has('cardi-holiday'), true);
+  assert.ok(page.nodes.has('scene'));
+  assert.ok(page.nodes.has('lights'));
+});
+
+test('holiday preview displays decorations before November 30 with the preview URL', () => {
   const page = launchTheme(Date.parse('2026-11-28T12:00:00-05:00'), true, '?theme=noel');
   assert.equal(page.classes.has('cardi-holiday'), true);
   assert.ok(page.nodes.has('scene'));
