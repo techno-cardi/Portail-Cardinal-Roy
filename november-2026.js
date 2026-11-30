@@ -1,4 +1,4 @@
-/* Skin saisonnier autonome du 1er au 30 novembre 2026, fuseau de Québec. */
+/* Skin saisonnier autonome du 1er au 29 novembre 2026, fuseau de Québec. */
 (function () {
   'use strict';
   /* L'aperçu de Noël doit remplacer visuellement le décor de novembre. */
@@ -7,14 +7,14 @@
   var ROOT_CLASS = 'cardi-november';
   var MARKER = 'data-november-decor';
   var START = Date.parse('2026-11-01T00:00:00-04:00');
-  var END = Date.parse('2026-12-01T00:00:00-05:00');
+  var END = Date.parse('2026-11-30T00:00:00-05:00');
   var CHANGE_TIMES = [
     '2026-11-01T00:00:00-04:00',
     '2026-11-11T00:00:00-05:00',
     '2026-11-12T00:00:00-05:00',
     '2026-11-15T00:00:00-05:00',
     '2026-11-24T00:00:00-05:00',
-    '2026-12-01T00:00:00-05:00'
+    '2026-11-30T00:00:00-05:00'
   ].map(function (date) { return Date.parse(date); });
   var formatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit'
