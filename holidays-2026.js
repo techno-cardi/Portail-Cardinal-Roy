@@ -1,8 +1,8 @@
-/* Décor de Noël autonome du 1er décembre 2026 au 6 janvier 2027 inclusivement, heure du Québec. */
+/* Décor de Noël autonome du 30 novembre 2026 au 6 janvier 2027 inclusivement, heure du Québec. */
 (() => {
   'use strict';
 
-  const START = Date.parse('2026-12-01T00:00:00-05:00');
+  const START = Date.parse('2026-11-30T00:00:00-05:00');
   const END = Date.parse('2027-01-07T00:00:00-05:00');
   const PREVIEW = /(?:\?|&)theme=noel(?:&|$)/.test(window.location?.search || '');
   const ROOT_CLASS = 'cardi-holiday';
