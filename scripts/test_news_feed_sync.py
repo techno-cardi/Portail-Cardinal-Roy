@@ -562,6 +562,11 @@ class AppsScriptSnapshotTests(unittest.TestCase):
         from datetime import datetime, timedelta
         from zoneinfo import ZoneInfo
         now = datetime(2026, 10, 15, 10, tzinfo=ZoneInfo('America/Toronto'))
+        class FixedDateTime(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return now if tz is None else now.astimezone(tz)
+
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'feed.json'
             snapshot = Path(tmp) / 'shared.json'
@@ -572,6 +577,7 @@ class AppsScriptSnapshotTests(unittest.TestCase):
                 'CARDINAL_CALENDAR_ICAL_URL': 'https://example.test/main.ics',
                 'CARDINAL_SCHOOL_CALENDAR_ICAL_URL': '',
             }), patch.object(feed, 'SHARED_SNAPSHOT', snapshot), \
+                 patch.object(feed, 'datetime', FixedDateTime), \
                  patch.object(feed, 'OUTPUT', output), \
                  patch.object(feed, 'fetch_ics', return_value=b'ical') as fetch, \
                  patch.object(feed, 'parse_feed', return_value=[event('Pédagogique')]):
