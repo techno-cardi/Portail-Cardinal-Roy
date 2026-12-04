@@ -53,6 +53,7 @@
       .school-news-date{flex:0 0 auto;color:#f9dfe6;font-size:.82rem;font-weight:700;white-space:nowrap}
       .school-news-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem;font-weight:600}
       .school-news-controls{display:flex;align-items:center;gap:4px;white-space:nowrap}
+      .school-news-controls[hidden]{display:none!important}
       .school-news-count{min-width:34px;text-align:center;color:#e9cbd3;font-size:.72rem;font-variant-numeric:tabular-nums}
       .school-news-nav{
         display:grid;place-items:center;width:27px;height:27px;padding:0;border:1px solid rgba(255,255,255,.32);
@@ -81,7 +82,7 @@
   const ticker = document.createElement('aside');
   ticker.id = 'school-news-ticker';
   ticker.className = 'school-news-ticker';
-  ticker.hidden = true;
+  ticker.hidden = false;
   ticker.setAttribute('aria-label', 'Dates importantes à venir');
   ticker.setAttribute('data-rotation-ms', String(ROTATION_MS));
   ticker.setAttribute('data-refresh-ms', String(REFRESH_MS));
@@ -89,9 +90,9 @@
     <a class="school-news-badge" href="${DATES_PDF_URL}" target="_blank" rel="noopener noreferrer" title="Ouvrir Dates importantes 2026-2027"><span aria-hidden="true">📅</span> Dates importantes</a>
     <a class="school-news-track" aria-live="polite">
       <span class="school-news-date"></span>
-      <span class="school-news-text"></span>
+      <span class="school-news-text">Chargement des dates importantes…</span>
     </a>
-    <span class="school-news-controls">
+    <span class="school-news-controls" hidden>
       <button class="school-news-nav school-news-prev" type="button" aria-label="Date importante précédente">‹</button>
       <span class="school-news-count" aria-hidden="true"></span>
       <button class="school-news-nav school-news-next" type="button" aria-label="Date importante suivante">›</button>
@@ -104,6 +105,7 @@
   const track = ticker.querySelector('.school-news-track');
   const prevButton = ticker.querySelector('.school-news-prev');
   const nextButton = ticker.querySelector('.school-news-next');
+  const controls = ticker.querySelector('.school-news-controls');
   let items = [];
   let index = 0;
   let timer = 0;
@@ -323,6 +325,23 @@
     start();
   };
 
+  const showStatus = message => {
+    if (transitionTimer) window.clearTimeout(transitionTimer);
+    transitionTimer = 0;
+    stop();
+    items = [];
+    index = 0;
+    feedSignature = '';
+    ticker.hidden = false;
+    ticker.dataset.itemCount = '0';
+    controls.hidden = true;
+    track.classList.remove('is-changing');
+    dateNode.textContent = '';
+    textNode.textContent = message;
+    countNode.textContent = '';
+    syncAction(null);
+  };
+
   const load = async () => {
     try {
       const currentItem = items[index];
@@ -335,12 +354,11 @@
       nextItems.sort((a,b) => new Date(a.start) - new Date(b.start));
 
       if (!nextItems.length) {
-        items = [];
-        feedSignature = '';
-        ticker.hidden = true;
-        ticker.dataset.itemCount = '0';
-        syncAction(null);
-        stop();
+        const generated = Date.parse(feed.generated_at || '');
+        const stale = !Number.isFinite(generated) || Date.now() - generated > 48 * 60 * 60 * 1000;
+        showStatus(stale
+          ? 'Dates à actualiser. Consultez le calendrier officiel.'
+          : 'Aucune date à venir dans le calendrier.');
         return;
       }
 
@@ -355,6 +373,7 @@
       index = nextIndex;
       feedSignature = nextSignature;
       ticker.hidden = false;
+      controls.hidden = items.length <= 1;
       ticker.dataset.itemCount = String(items.length);
       ticker.dataset.lastRefresh = String(Date.now());
       if (changed || !textNode.textContent) render(index, false);
@@ -362,6 +381,9 @@
       start();
     } catch (error) {
       console.warn('Dates importantes indisponibles :', error);
+      if (!items.length || !items.some(isUpcoming)) {
+        showStatus('Dates temporairement indisponibles. Consultez le calendrier officiel.');
+      }
     }
   };
 
