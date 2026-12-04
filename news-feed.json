@@ -1,99 +1,75 @@
 {
-  "generated_at": "2026-10-16T21:34:23.047956-04:00",
+  "generated_at": "2026-12-04T10:56:43.146236-05:00",
   "source": "Google Calendar - Cardinal-Roy",
   "items": [
     {
-      "title": "Assemblée générale du personnel",
-      "start": "2026-10-19T15:40:00-04:00",
-      "end": "2026-10-19T17:00:00-04:00",
-      "all_day": false,
-      "kind": "evenement",
-      "icon": "👥"
-    },
-    {
-      "title": "CPEE",
-      "start": "2026-10-26T00:00:00-04:00",
-      "end": "2026-10-27T00:00:00-04:00",
+      "title": "Session d'examens - sans activités SAÉ",
+      "start": "2026-12-14T00:00:00-05:00",
+      "end": "2026-12-19T00:00:00-05:00",
       "all_day": true,
       "kind": "evenement",
       "icon": "📅"
-    },
-    {
-      "title": "Fête d'Halloween",
-      "start": "2026-10-30T12:00:00-04:00",
-      "end": "2026-10-30T13:00:00-04:00",
-      "all_day": false,
-      "kind": "evenement",
-      "icon": "🎉"
-    },
-    {
-      "title": "Fin de la 1re étape",
-      "start": "2026-11-06T00:00:00-05:00",
-      "end": "2026-11-07T00:00:00-05:00",
-      "all_day": true,
-      "kind": "evenement",
-      "icon": "📅"
-    },
-    {
-      "title": "CPEE",
-      "start": "2026-11-06T00:00:00-05:00",
-      "end": "2026-11-07T00:00:00-05:00",
-      "all_day": true,
-      "kind": "evenement",
-      "icon": "📅"
-    },
-    {
-      "title": "Date limite - résultats SSO et Autre compétence",
-      "start": "2026-11-06T16:00:00-05:00",
-      "end": "2026-11-06T17:00:00-05:00",
-      "all_day": false,
-      "kind": "echeance",
-      "icon": "⏰"
-    },
-    {
-      "title": "Date limite - résultats du 1er bulletin",
-      "start": "2026-11-16T08:00:00-05:00",
-      "end": "2026-11-16T09:00:00-05:00",
-      "all_day": false,
-      "kind": "echeance",
-      "icon": "⏰"
     },
     {
       "title": "Pédagogique",
-      "start": "2026-11-19T00:00:00-05:00",
-      "end": "2026-11-20T00:00:00-05:00",
+      "start": "2027-01-05T00:00:00-05:00",
+      "end": "2027-01-06T00:00:00-05:00",
       "all_day": true,
       "kind": "pedagogique",
       "icon": "📚"
     },
     {
-      "title": "Rencontre des parents-enseignants",
-      "start": "2026-11-19T00:00:00-05:00",
-      "end": "2026-11-20T00:00:00-05:00",
+      "title": "Pédagogique (télétravail)",
+      "start": "2027-01-25T00:00:00-05:00",
+      "end": "2027-01-26T00:00:00-05:00",
+      "all_day": true,
+      "kind": "pedagogique",
+      "icon": "📚"
+    },
+    {
+      "title": "Fin de la 2e étape",
+      "start": "2027-02-05T00:00:00-05:00",
+      "end": "2027-02-06T00:00:00-05:00",
       "all_day": true,
       "kind": "evenement",
       "icon": "📅"
     },
     {
-      "title": "Photo des finissants",
-      "start": "2026-11-19T00:00:00-05:00",
-      "end": "2026-11-20T00:00:00-05:00",
+      "title": "Date limite - résultats SSO",
+      "start": "2027-02-05T16:00:00-05:00",
+      "end": "2027-02-05T17:00:00-05:00",
+      "all_day": false,
+      "kind": "echeance",
+      "icon": "⏰"
+    },
+    {
+      "title": "Date limite - consignation des résultats",
+      "start": "2027-02-15T08:00:00-05:00",
+      "end": "2027-02-15T09:00:00-05:00",
+      "all_day": false,
+      "kind": "echeance",
+      "icon": "⏰"
+    },
+    {
+      "title": "Rencontre des parents-enseignants",
+      "start": "2027-02-18T00:00:00-05:00",
+      "end": "2027-02-19T00:00:00-05:00",
       "all_day": true,
       "kind": "evenement",
-      "icon": "📸"
+      "icon": "📅"
     },
     {
       "title": "Pédagogique (télétravail)",
-      "start": "2026-11-20T00:00:00-05:00",
-      "end": "2026-11-21T00:00:00-05:00",
+      "start": "2027-02-19T00:00:00-05:00",
+      "end": "2027-02-20T00:00:00-05:00",
       "all_day": true,
       "kind": "pedagogique",
       "icon": "📚"
     },
     {
-      "title": "CPEE",
-      "start": "2026-11-23T00:00:00-05:00",
-      "end": "2026-11-24T00:00:00-05:00",
+      "title": "Semaine de relâche",
+      "start": "2027-03-01T00:00:00-05:00",
+      "end": "2027-03-06T00:00:00-05:00",
       "all_day": true,
       "kind": "evenement",
       "icon": "📅"
