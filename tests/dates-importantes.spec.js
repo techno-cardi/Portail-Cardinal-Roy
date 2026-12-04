@@ -144,5 +144,22 @@ test('la pédagogique du 5 octobre disparaît du bandeau après cette journée',
 
   await page.goto('/');
   await expect(page.locator('#guide-search')).toBeVisible();
-  await expect(page.locator('#school-news-ticker')).toBeHidden();
+  await expect(page.locator('#school-news-ticker')).toBeVisible();
+  await expect(page.locator('#school-news-ticker .school-news-text')).toHaveText('Aucune date à venir dans le calendrier.');
+  await expect(page.locator('#school-news-ticker .school-news-controls')).toBeHidden();
+});
+
+
+test('le calendrier reste accessible en cas de panne du flux pendant le thème de Noël', async ({ page }) => {
+  await page.addInitScript(() => {
+    Date.now = () => new Date('2026-12-04T10:55:00-05:00').getTime();
+  });
+  await page.route('**/news-feed.json*', route => route.fulfill({ status: 503, body: 'Indisponible' }));
+  await page.goto('/');
+  const ticker = page.locator('#school-news-ticker');
+  await expect(page.locator('html')).toHaveClass(/cardi-holiday/);
+  await expect(ticker).toBeVisible();
+  await expect(ticker.locator('.school-news-text')).toContainText('Dates temporairement indisponibles');
+  await expect(ticker.locator('.school-news-badge')).toHaveAttribute('href', /1bfyqip0TJWvj58fUznfQzTx4Oc21i3PN/);
+  await expect(ticker.locator('.school-news-controls')).toBeHidden();
 });
