@@ -1,15 +1,7 @@
 {
   "schema": 1,
-  "synced_at": "2026-12-04T19:04:21.146808-05:00",
+  "synced_at": "2026-12-05T00:04:18.688131-05:00",
   "items": [
-    {
-      "title": "CPEE",
-      "start": "2026-12-04T00:00:00-05:00",
-      "end": "2026-12-05T00:00:00-05:00",
-      "all_day": true,
-      "kind": "evenement",
-      "icon": "📅"
-    },
     {
       "title": "Session d'examens - sans activités SAÉ",
       "start": "2026-12-14T00:00:00-05:00",

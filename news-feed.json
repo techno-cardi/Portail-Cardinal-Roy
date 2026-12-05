@@ -1,15 +1,7 @@
 {
-  "generated_at": "2026-12-04T10:57:51.278399-05:00",
+  "generated_at": "2026-12-05T00:04:18.835985-05:00",
   "source": "Google Calendar - Cardinal-Roy",
   "items": [
-    {
-      "title": "CPEE",
-      "start": "2026-12-04T00:00:00-05:00",
-      "end": "2026-12-05T00:00:00-05:00",
-      "all_day": true,
-      "kind": "evenement",
-      "icon": "📅"
-    },
     {
       "title": "Session d'examens - sans activités SAÉ",
       "start": "2026-12-14T00:00:00-05:00",
@@ -97,6 +89,14 @@
       "all_day": false,
       "kind": "echeance",
       "icon": "⏰"
+    },
+    {
+      "title": "CPEE",
+      "start": "2027-02-11T00:00:00-05:00",
+      "end": "2027-02-12T00:00:00-05:00",
+      "all_day": true,
+      "kind": "evenement",
+      "icon": "📅"
     }
   ]
 }
