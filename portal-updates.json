@@ -1,18 +1,8 @@
 {
-  "generated_at": "2026-11-27T10:40:57.575380-05:00",
+  "generated_at": "2026-12-12T21:01:21.293208-05:00",
   "default_lifetime_days": 28,
   "max_visible": 3,
   "items": [
-    {
-      "id": "reprise-examen-2026-11-13",
-      "title": "Reprise d’examen - Procédure et aide-mémoire",
-      "description": "Nouvelle fiche pour organiser les reprises d’évaluation : horaires et locaux des secteurs SAÉ et Découvertes, réservation dans AppSP au moins 48 h à l’avance, préparation et dépôt des examens. Aucune reprise le vendredi à l’étude surveillée.",
-      "published_at": "2026-11-13",
-      "expires_at": "2026-12-11",
-      "target": "#reprise-examen",
-      "target_type": "section",
-      "kind": "nouveau"
-    },
     {
       "id": "calendrier-matchs-hockey-royal-2026-11-02",
       "title": "Hockey : calendrier des matchs du Royal",
