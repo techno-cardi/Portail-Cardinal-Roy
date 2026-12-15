@@ -5,7 +5,7 @@
   const ACCESS_STORAGE = 'cr-planner-access-v1';
   const SCHOOL_START = '2026-08-24';
   const SCHOOL_END = '2027-06-24';
-  const CAL_CACHE = 'cr-planif-course-calendar-v2';
+  const CAL_CACHE = 'cr-planif-course-calendar-v3';
   const CACHE_MAX_AGE = 24 * 60 * 60 * 1000;
 
   // Couleurs exactes des événements Google Agenda « Horaire Cardinal-Roy ».
@@ -52,7 +52,13 @@
   let applyQueued = false;
   const numberCache = new Map();
 
+  // Exception de période. Le calendrier reste fermé pour toutes les autres cases.
+  function specialPeriod(rec, key) {
+    return rec?.plan_date === '2026-12-18' && rec.day_kind === 'off' && rec.label === 'Jour 3, P1 seulement' && key === 'p1' ? COURSES[3].p1 : '';
+  }
+
   function groupSlot(rec, group) {
+    if (group && specialPeriod(rec, 'p1') === group) return 'p1';
     if (!rec || rec.day_kind !== 'school' || !rec.cycle_day) return null;
     const entries = Object.entries(COURSES[rec.cycle_day] || {});
     const hit = entries.find(([, value]) => value === group);
@@ -115,6 +121,8 @@
 
   function courseNumber(group, dateISO) {
     const meta = COURSE_META[group];
+    const recOnDate = calendar.find(r => r.plan_date === dateISO);
+    if (specialPeriod(recOnDate, 'p1') && !groupOnDay(recOnDate,group)) return null;
     if (!meta || !calendar.length) return null;
     const cacheKey = `${group}:${dateISO}`;
     if (numberCache.has(cacheKey)) return numberCache.get(cacheKey);
@@ -153,7 +161,7 @@
         group,
         date: rec.plan_date,
         periodKey,
-        cycleDay: rec.cycle_day,
+        cycleDay: specialPeriod(rec, periodKey) ? 3 : rec.cycle_day,
         courseNumber: courseNumber(group, rec.plan_date),
       };
     }
@@ -171,7 +179,7 @@
         group,
         date: rec.plan_date,
         periodKey,
-        cycleDay: rec.cycle_day,
+        cycleDay: specialPeriod(rec, periodKey) ? 3 : rec.cycle_day,
         courseNumber: courseNumber(group, rec.plan_date),
       };
     }
@@ -180,7 +188,7 @@
 
   function courseAt(dateISO, periodKey) {
     const rec = calendar.find(r => r.plan_date === dateISO);
-    if (!rec || rec.day_kind !== 'school' || !rec.cycle_day) return '';
+    if (!rec || rec.day_kind !== 'school' || !rec.cycle_day) return specialPeriod(rec, periodKey);
     return COURSES[rec.cycle_day]?.[periodKey] || '';
   }
 
@@ -280,6 +288,7 @@
 
   window.CRPlannerCourseMeta = {
     ensureCalendar,
+    specialPeriod,
     courseNumber,
     nextCourse,
     previousCourse,

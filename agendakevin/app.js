@@ -336,7 +336,9 @@
     return `<button type="button" class="${classes.join(' ')}" data-open-day="${iso(date)}"><div class="day-name">${capitalize(dateFr(date, { weekday: 'long' }))}</div><div class="day-date">${dateFr(date, { day: 'numeric', month: 'long' })}</div>${label}</button>`;
   }
   function noteCellHtml(date, period, mode = 'week') {
-    const d = iso(date), rec = dayRecord(date), special = isSpecial(rec), course = courseFor(rec, period.key);
+    const d = iso(date), rec = dayRecord(date);
+    const course = window.CRPlannerCourseMeta?.specialPeriod?.(rec, period.key) || courseFor(rec, period.key);
+    const special = isSpecial(rec) && !course;
     const id = noteId(d, period.key), value = state.notes.get(id) || '';
     if (mode === 'week') {
       return `<div class="plan-cell ${special ? 'special' : ''} ${period.compact ? 'compact' : ''}" data-note-cell="${id}"><span class="dirty-dot" aria-hidden="true"></span><div class="course-strip ${course ? 'has-course' : ''}">${course ? escapeHtml(course) : '&nbsp;'}</div>${editorHtml(value, d, period.key, special)}</div>`;

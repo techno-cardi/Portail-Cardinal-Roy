@@ -244,6 +244,7 @@ test('un lien de planification reste ouvrable dans Agenda et le glisser-surligne
 
   const first = page.locator('#agenda-link-selection-fixture .block-text').nth(0);
   const second = page.locator('#agenda-link-selection-fixture .block-text').nth(1);
+  await page.locator('#agenda-link-selection-fixture').scrollIntoViewIfNeeded();
   const firstBox = await first.boundingBox();
   const secondBox = await second.boundingBox();
   expect(firstBox).toBeTruthy();
@@ -251,7 +252,7 @@ test('un lien de planification reste ouvrable dans Agenda et le glisser-surligne
 
   await page.mouse.move(secondBox.x + Math.max(8, secondBox.width - 45), secondBox.y + secondBox.height / 2);
   await page.mouse.down();
-  await page.mouse.move(firstBox.x + 5, firstBox.y + firstBox.height / 2, { steps: 12 });
+  await page.mouse.move(firstBox.x + 1, firstBox.y + firstBox.height / 2, { steps: 12 });
 
   const selectedWhileDragging = await page.evaluate(() => window.getSelection()?.toString() || '');
   expect(selectedWhileDragging).toContain('ALPHA');

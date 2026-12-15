@@ -104,7 +104,7 @@
 
     const rows = [];
     for (const rec of data.calendar || []) {
-      if (rec.day_kind !== 'school' || !rec.cycle_day) continue;
+      if ((rec.day_kind !== 'school' || !rec.cycle_day) && !meta.specialPeriod?.(rec, 'p1')) continue;
       for (const periodKey of ['p1', 'p2', 'p3', 'p4', 'p5']) {
         if (meta.courseAt(rec.plan_date, periodKey) !== group) continue;
         const body = notesMap.get(`${rec.plan_date}:${periodKey}`) || '';
