@@ -60,6 +60,7 @@ Promise.all(files.map(f=>fetch(versioned(f)).then(r=>{if(!r.ok) throw new Error(
     await loadScript('portal-updates.js');
     await loadScript('after-ui.js');
     await loadScript('ped-days-2026-11-19-20.js');
+    await loadScript('ped-day-2027-01-05.js');
     await loadScript('procedure-links.js');
     await loadScript('portal-integrity.js');
     await loadScript('depannage-resource.js');
@@ -67,7 +68,7 @@ Promise.all(files.map(f=>fetch(versioned(f)).then(r=>{if(!r.ok) throw new Error(
     await loadScript('global-search-flash.js');
     await loadScript('portal-analytics-bootstrap.js');
     await loadScript('direct-file-navigation.js');
-    await loadScript('news-ticker.js?rev=20261204-calendrier');
+    await loadScript('news-ticker.js?rev=20261215-odj');
     await loadScript('telework-search.js');
   })
   .catch(error=>{

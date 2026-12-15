@@ -1,8 +1,18 @@
 {
-  "generated_at": "2026-12-12T21:01:21.293208-05:00",
+  "generated_at": "2026-12-15T17:03:00-05:00",
   "default_lifetime_days": 28,
   "max_visible": 3,
   "items": [
+    {
+      "id": "odj-pedagogique-2027-01-05",
+      "title": "Journée pédagogique du 5 janvier - Ordre du jour",
+      "description": "Consultez directement l’ordre du jour de la journée pédagogique du mardi 5 janvier 2027. Le document est également accessible depuis le bandeau des dates importantes.",
+      "published_at": "2026-12-15",
+      "expires_at": "2027-01-05",
+      "target": "https://drive.google.com/file/d/1rUsJT-_z5zKMAE_lCRkF85WOEJkkPm-Q/view",
+      "target_type": "file",
+      "kind": "nouveau"
+    },
     {
       "id": "calendrier-matchs-hockey-royal-2026-11-02",
       "title": "Hockey : calendrier des matchs du Royal",

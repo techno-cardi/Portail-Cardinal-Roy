@@ -19,6 +19,9 @@
   const OCTOBER_PED_DAY_EXPIRES_AT = Date.parse('2026-10-06T00:00:00-04:00');
   const NOVEMBER_PED_DAYS_URL = 'https://drive.google.com/file/d/1j3SULKwLt8EiBvHtsSo9XuAyB6m9puQ2/view';
   const NOVEMBER_PED_DAYS_EXPIRES_AT = Date.parse('2026-11-20T23:59:00-05:00');
+  const JANUARY_PED_DAY_URL = 'https://drive.google.com/file/d/1rUsJT-_z5zKMAE_lCRkF85WOEJkkPm-Q/view';
+  const JANUARY_PED_DAY_STARTS_AT = Date.parse('2026-12-15T00:00:00-05:00');
+  const JANUARY_PED_DAY_EXPIRES_AT = Date.parse('2027-01-06T00:00:00-05:00');
 
   if (!document.getElementById('school-news-ticker-style')) {
     const style = document.createElement('style');
@@ -165,7 +168,19 @@
       ? day : '';
   };
 
+  const isJanuaryPedDay = item =>
+    String(item?.start || '').startsWith('2027-01-05') &&
+    /^(?:journee )?pedagogique(?:\b|$)/.test(normalize(item?.title));
+
   const actionFor = item => {
+    if (isJanuaryPedDay(item) && Date.now() >= JANUARY_PED_DAY_STARTS_AT && Date.now() < JANUARY_PED_DAY_EXPIRES_AT) {
+      return {
+        url: JANUARY_PED_DAY_URL,
+        title: 'Ouvrir l’ordre du jour de la journée pédagogique du 5 janvier',
+        key: 'ped-day-2027-01-05',
+        kind: 'january-ped-day'
+      };
+    }
     const novemberDay = novemberPedDayDate(item);
     if (novemberDay && Date.now() < NOVEMBER_PED_DAYS_EXPIRES_AT) {
       return {
@@ -211,6 +226,7 @@
   };
 
   const isUpcoming = item => {
+    if (isJanuaryPedDay(item) && Date.now() >= JANUARY_PED_DAY_EXPIRES_AT) return false;
     if (isSeptemberPedDay(item) && Date.now() >= PED_DAY_EXPIRES_AT) return false;
     if (isOctoberPedDay(item) && Date.now() >= OCTOBER_PED_DAY_EXPIRES_AT) return false;
     const end = new Date(item.end || item.start);

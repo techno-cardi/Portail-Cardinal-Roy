@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "id": "odj-pedagogique-2027-01-05",
+      "title": "Journée pédagogique du 5 janvier - Ordre du jour",
+      "description": "Consultez directement l’ordre du jour de la journée pédagogique du mardi 5 janvier 2027. Le document est également accessible depuis le bandeau des dates importantes.",
+      "published_at": "2026-12-15",
+      "expires_at": "2027-01-05",
+      "target": "#pedagogique-2027-01-05",
+      "target_type": "file",
+      "kind": "nouveau"
+    },
+    {
       "id": "horaire-pedagogiques-2026-11-19-20",
       "title": "Horaire des journées pédagogiques - 19 et 20 novembre",
       "description": "Accédez directement à l’horaire des journées pédagogiques du jeudi 19 novembre et du vendredi 20 novembre (télétravail).",

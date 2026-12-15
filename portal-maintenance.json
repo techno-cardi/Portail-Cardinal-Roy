@@ -37,6 +37,38 @@
     "file_action_label": "Accéder au fichier"
   },
   "direct_files": {
+    "pedagogique-2027-01-05": {
+      "resource_id": "pedagogique-2027-01-05",
+      "url": "https://drive.google.com/file/d/1rUsJT-_z5zKMAE_lCRkF85WOEJkkPm-Q/view",
+      "title": "Journée pédagogique du 5 janvier - Ordre du jour",
+      "action_label": "Accéder au fichier",
+      "source_file": "ped-day-2027-01-05.js",
+      "starts_at": "2026-12-15T00:00:00-05:00",
+      "expires_at": "2027-01-06T00:00:00-05:00",
+      "search_required_groups": [
+        [
+          "pédago",
+          "pedago",
+          "péda",
+          "peda",
+          "pédagogique",
+          "pedagogique",
+          "pédagogie",
+          "pedagogie",
+          "journée pédagogique",
+          "journee pedagogique",
+          "journées pédagogiques",
+          "journees pedagogiques",
+          "ordre du jour",
+          "odj",
+          "horaire pédago",
+          "horaire pedagogique",
+          "5 janvier",
+          "5 janvier 2027",
+          "pédago janvier"
+        ]
+      ]
+    },
     "pedagogiques-2026-11-19-20": {
       "resource_id": "journees-pedagogiques-2026-11-19-20",
       "url": "https://drive.google.com/file/d/1j3SULKwLt8EiBvHtsSo9XuAyB6m9puQ2/view",
