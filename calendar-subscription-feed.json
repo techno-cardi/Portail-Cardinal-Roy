@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "synced_at": "2026-12-16T19:49:24.555326-05:00",
+  "synced_at": "2026-12-17T00:04:23.509055-05:00",
   "items": [
     {
       "title": "CPEE",
@@ -110,6 +110,14 @@
       "title": "Semaine de relâche",
       "start": "2027-03-01T00:00:00-05:00",
       "end": "2027-03-06T00:00:00-05:00",
+      "all_day": true,
+      "kind": "evenement",
+      "icon": "📅"
+    },
+    {
+      "title": "CPEE",
+      "start": "2027-03-18T00:00:00-04:00",
+      "end": "2027-03-19T00:00:00-04:00",
       "all_day": true,
       "kind": "evenement",
       "icon": "📅"
