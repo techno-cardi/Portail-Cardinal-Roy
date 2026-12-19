@@ -1,15 +1,7 @@
 {
-  "generated_at": "2026-12-18T00:04:31.000106-05:00",
+  "generated_at": "2026-12-19T00:04:21.849039-05:00",
   "source": "Google Calendar - Cardinal-Roy",
   "items": [
-    {
-      "title": "Fête de Noël",
-      "start": "2026-12-18T00:00:00-05:00",
-      "end": "2026-12-19T00:00:00-05:00",
-      "all_day": true,
-      "kind": "evenement",
-      "icon": "🎉"
-    },
     {
       "title": "Congé des Fêtes",
       "start": "2026-12-21T00:00:00-05:00",
@@ -97,6 +89,14 @@
       "all_day": false,
       "kind": "echeance",
       "icon": "⏰"
+    },
+    {
+      "title": "Rencontre des parents-enseignants",
+      "start": "2027-02-18T00:00:00-05:00",
+      "end": "2027-02-19T00:00:00-05:00",
+      "all_day": true,
+      "kind": "evenement",
+      "icon": "📅"
     }
   ]
 }
